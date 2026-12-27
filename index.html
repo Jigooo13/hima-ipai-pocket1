@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1530">
+<title>HIMA IPAI Pocket — Demo</title>
+<style>
+:root{--navy:#0b1530;--navy2:#12264c;--blue:#2563eb;--cyan:#22d3ee;--ink:#172033;--muted:#64748b;--bg:#f3f6fc;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.top{background:var(--navy);color:white;padding:18px max(20px,calc((100vw - 1180px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand small{display:block;color:#a9bddf;font-size:10px;letter-spacing:1.8px}.brand strong{font-size:20px;letter-spacing:1px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.pill{border:1px solid #36517c;color:#c8d9f4;border-radius:99px;padding:6px 10px;font-size:11px}
+.shell{max-width:1180px;margin:auto;padding:18px 20px 48px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button,.btn{border:1px solid var(--line);border-radius:10px;background:white;color:#334155;padding:9px 12px;font-size:13px}.nav button.active,.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.hero{background:linear-gradient(125deg,#10234a,#163b70 65%,#0e7490);color:white;border-radius:20px;padding:30px;display:grid;grid-template-columns:1.4fr .6fr;gap:24px;align-items:center;overflow:hidden}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#a8d9ff;font-weight:700}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:12px 0}.hero p{color:#d2e1f7;max-width:620px;line-height:1.6}.heroart{height:180px;border:1px solid #4a719c;border-radius:24px;background:radial-gradient(circle at 50% 40%,#22d3ee55,transparent 60%),linear-gradient(145deg,#ffffff12,#ffffff04);display:grid;place-items:center;font-size:68px}
+.search{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:white;margin:14px 0 0;outline:none}.section{margin-top:28px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.sectionhead h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0;box-shadow:0 3px 14px #0f172a08}.card.click{cursor:pointer;transition:.15s}.card.click:hover{transform:translateY(-2px);border-color:#93b4f8;box-shadow:0 8px 24px #1e40af12}
+.icon{width:38px;height:38px;border-radius:11px;background:#eaf1ff;color:#2458c5;display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.card h3{font-size:15px;margin:0 0 7px}.card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}.tag{display:inline-block;margin-top:12px;border-radius:99px;background:#eef5ff;color:#2555aa;padding:5px 9px;font-size:10px;font-weight:700}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.panel h2{margin:0 0 8px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.kpi b{display:block;font-size:26px;margin:7px 0}.kpi span{color:var(--muted);font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;outline:none}.chat{background:#f7f9fd;border-radius:12px;padding:14px;margin:12px 0;line-height:1.6;font-size:14px}.chat.ai{background:#eef5ff}.sources{font-size:11px;color:#315ba7;margin-top:9px}
+.prompt{display:block;text-align:left;width:100%;margin:7px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:#334155;font-size:12px}
+.feature{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.feature .tick{color:#16a34a;font-weight:800}
+.notice{background:#fff7e6;border:1px solid #f3d59a;color:#805b17;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.5}
+footer{text-align:center;color:#718096;font-size:11px;padding:30px 10px 0}
+.hidden{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.heroart{height:100px}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:14px 13px 35px}.grid{grid-template-columns:1fr}.hero{padding:22px}.top{padding:15px}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.nav button{width:100%}.sectionhead{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="topline">
+  <div class="brand"><div class="logo">H</div><div><small>DIGITAL INSTITUTIONAL PLATFORM</small><strong>HIMA IPAI POCKET</strong></div></div>
+  <span class="pill">PUBLIC DEMO · PROTOTYPE v0.3</span>
+ </div>
+</header>
+<main class="shell">
+ <nav class="nav" id="nav"></nav>
+ <div id="app"></div>
+ <footer>HIMA IPAI POCKET · Your Organizational Rulebook, Within Your Pocket.<br>Prototype demonstrasi — data dan interaksi masih simulasi, belum terhubung ke database atau layanan AI produksi.</footer>
+</main>
+<script>
+const modules=[
+ {id:"sop",name:"SOP Center",icon:"▤",desc:"Pusat regulasi, SOP, dan pedoman resmi organisasi.",features:["SOP Library","AI SOP Assistant","Quick Guide","SOP Compliance Monitor","Version History"]},
+ {id:"ai",name:"AI Organization Assistant",short:"AI Assistant",icon:"✧",desc:"Asisten pengetahuan organisasi untuk membantu fungsionaris.",features:["Tanya regulasi","Organizational FAQ","Ask DPM","Pencarian dokumen","Riwayat percakapan"]},
+ {id:"finance",name:"Financial Hub",icon:"▣",desc:"Ekosistem pengelolaan keuangan yang tertib dan transparan.",features:["Financial Dashboard","Pengajuan anggaran","LPJ Generator","Nota Sah Scanner","Arsip transaksi"]},
+ {id:"org",name:"Organization Management",icon:"◎",desc:"Pengelolaan aktivitas, koordinasi, dan administrasi organisasi.",features:["Program kerja","Timeline kegiatan","Minutes Generator","Decision Archive","Reminder & Task"]},
+ {id:"kominfo",name:"Kominfo & Creative Hub",short:"Kominfo & Creative",icon:"✳",desc:"Pusat pengelolaan informasi, publikasi, dan identitas visual.",features:["Content Calendar","Publication Submission","Brand Guidelines","Asset Design Library","Media Archive"]},
+ {id:"knowledge",name:"Knowledge & Cadre Center",short:"Knowledge Center",icon:"⌂",desc:"Pusat pembelajaran, kaderisasi, dan transfer pengetahuan.",features:["Materi kajian","Modul kaderisasi","Bank pengetahuan","Dokumentasi kegiatan","Period Transition Kit"]},
+ {id:"asset",name:"Asset & Facility Hub",icon:"▧",desc:"Pendataan dan pengelolaan aset serta fasilitas organisasi.",features:["Asset Inventory","Peminjaman barang","Jadwal penggunaan","Maintenance Log","Riwayat aset"]}
+];
+const navItems=[["home","Beranda"],...modules.map(m=>[m.id,m.short||m.name])];
+let current="home",expanded="",asked=false;
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+function go(id){current=id;asked=false;render()}
+function renderNav(){nav.innerHTML=navItems.map(([id,label])=>`<button class="${current===id?'active':''}" data-go="${id}">${label}</button>`).join("");nav.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function card(m){return `<article class="card click" data-go="${m.id}"><div class="icon">${m.icon}</div><h3>${m.name}</h3><p>${m.desc}</p><span class="tag">${m.features.length} FITUR</span></article>`}
+function home(){return `<section class="hero"><div><div class="eyebrow">INTEGRATED ORGANIZATION PLATFORM</div><h1>Semua urusan organisasi,<br>dalam satu genggaman.</h1><p>Satu ruang digital untuk mengakses regulasi, mengelola aktivitas, merawat pengetahuan, dan memperkuat tata kelola HIMA IPAI.</p><button class="btn primary" data-go="sop">Jelajahi platform →</button> <button class="btn" data-go="ai">Tanya AI</button><input id="globalSearch" class="search" placeholder="Cari modul, SOP, atau fitur..."></div><div class="heroart">⌘</div></section>
+ <section class="section"><div class="sectionhead"><h2>Organization Dashboard</h2><span class="muted">Contoh data simulasi</span></div><div class="kpis"><div class="kpi">▤<b>12</b><span>Dokumen regulasi</span></div><div class="kpi">▣<b>08</b><span>Arsip transaksi demo</span></div><div class="kpi">▦<b>05</b><span>Agenda berjalan demo</span></div><div class="kpi">▧<b>24</b><span>Inventaris aset demo</span></div></div></section>
+ <section class="section"><div class="sectionhead"><h2>Jelajahi Modul</h2><span class="muted">7 modul ekosistem</span></div><div class="grid">${modules.map(card).join("")}</div></section>
+ <section class="section two"><div class="panel"><h2>Informasi & pembaruan</h2><div class="item"><strong>Pembaruan regulasi organisasi</strong><small>Informasi revisi SOP dan sosialisasi — contoh.</small></div><div class="item"><strong>Arsip keputusan kelembagaan</strong><small>Dokumentasi keputusan dan hasil rapat — contoh.</small></div></div><div class="panel"><h2>Gagasan utama</h2><p class="muted">Dari regulasi sebagai dokumen menuju regulasi sebagai praktik. Dari pengetahuan yang tersebar menuju pengetahuan kelembagaan yang terdokumentasi.</p></div></section>`}
+function sop(){return `<div class="sectionhead"><div><div class="eyebrow" style="color:#2563eb">MODULE 01</div><h2>SOP Center</h2><p class="muted">Regulasi organisasi yang mudah diakses dan diterapkan.</p></div></div><input class="input" id="sopSearch" placeholder="Cari SOP atau ketentuan..."><div class="grid section" id="sopCats">${["Kesekretariatan","Keuangan","KOMINFO","Kelembagaan","AD/ART","GBHO & GBPK"].map(x=>`<div class="card click" data-category="${x}"><div class="icon">▤</div><h3>${x}</h3><p>Buka kategori regulasi.</p></div>`).join("")}</div><div class="panel section"><h2 id="catTitle">Dokumen SOP</h2>${["SOP Administrasi dan Kesekretariatan","SOP Pengelolaan Keuangan","SOP Publikasi dan KOMINFO"].map(x=>`<div class="item"><strong>${x}</strong><small>Versi demo · Status contoh · Klasifikasi internal</small></div>`).join("")}</div><div class="panel section"><h2>SOP Compliance Monitor</h2><p class="muted">Checklist untuk membantu fungsionaris memeriksa tahapan kerja berdasarkan SOP.</p><div class="row"><span class="muted">Kelengkapan prosedur demo</span><b>3/4 terpenuhi</b></div><div style="height:9px;background:#e2e8f0;border-radius:10px;margin:12px 0;overflow:hidden"><div style="width:75%;height:100%;background:#2563eb"></div></div><div class="notice">Angka ini simulasi, bukan hasil audit organisasi.</div><button class="btn primary" data-go="ai" style="margin-top:14px">Tanyakan isi SOP kepada AI →</button></div>`}
+function ai(){return `<div class="eyebrow" style="color:#2563eb">MODULE 02</div><h2>AI Organization Assistant</h2><p class="muted">Asisten pengetahuan untuk seluruh ekosistem HIMA IPAI.</p><div class="panel" style="background:#10234a;color:white"><h3>✧ HIMA AI</h3><p style="color:#d5e2fa">Halo! Saya dapat membantu menemukan informasi regulasi, prosedur, keuangan, kegiatan, kaderisasi, dan pengetahuan kelembagaan.</p></div><div class="section two"><div class="panel"><h3>Coba tanyakan</h3>${["Apa persyaratan pengajuan dana kegiatan?","Bagaimana prosedur publikasi di HIMA IPAI?","Apa saja tugas dan fungsi pengurus?","Di mana saya dapat menemukan arsip keputusan?"].map(x=>`<button class="prompt" data-prompt="${x}">${x}</button>`).join("")}</div><div class="panel"><h3>Ruang percakapan</h3><textarea class="input" id="question" rows="4" placeholder="Tulis pertanyaan tentang organisasi..."></textarea><button class="btn primary" id="ask" style="margin-top:10px">Kirim pertanyaan →</button><div id="answer"></div></div></div><div class="notice section">Simulasi antarmuka. Pada sistem produksi, AI akan menggunakan RAG, memeriksa hak akses, dan menyertakan dokumen serta halaman sumber.</div>`}
+function modulePage(m){return `<div class="eyebrow" style="color:#2563eb">MODULE</div><h2>${m.name}</h2><p class="muted">${m.desc}</p><div class="panel section"><h3>Ruang kerja modul</h3><p class="muted">Contoh fitur yang direncanakan dalam modul ini.</p>${m.features.map(f=>`<div class="feature"><span class="tick">✓</span><div><strong>${f}</strong><div class="muted">Fitur demonstrasi — detail alur dan integrasi akan dikembangkan pada implementasi.</div></div></div>`).join("")}</div><div class="panel section"><h3>Contoh tampilan aktivitas</h3><div class="item"><strong>Ringkasan aktivitas</strong><small>Data contoh untuk memperlihatkan struktur modul.</small></div><div class="item"><strong>Pengelolaan dan dokumentasi</strong><small>Konten dapat diakses sesuai role dan klasifikasi informasi.</small></div><div class="item"><strong>Riwayat dan tindak lanjut</strong><small>Aktivitas penting dirancang agar terdokumentasi.</small></div></div>`}
+function render(){renderNav();let m=modules.find(x=>x.id===current);app.innerHTML=current==="home"?home():current==="sop"?sop():current==="ai"?ai():modulePage(m);app.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+ const gs=document.getElementById("globalSearch");if(gs)gs.addEventListener("input",()=>{let q=gs.value.toLowerCase();document.querySelectorAll(".grid .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"":"none")});
+ const ss=document.getElementById("sopSearch");if(ss)ss.addEventListener("input",()=>{let q=ss.value.toLowerCase();document.querySelectorAll("#sopCats [data-category]").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"":"none")});
+ app.querySelectorAll("[data-category]").forEach(c=>c.onclick=()=>document.getElementById("catTitle").textContent="Dokumen SOP — "+c.dataset.category);
+ app.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>document.getElementById("question").value=b.dataset.prompt);
+ const ask=document.getElementById("ask");if(ask)ask.onclick=()=>{let q=document.getElementById("question").value.trim();if(!q)return;document.getElementById("answer").innerHTML=`<div class="chat"><b>Kamu</b><br>${escapeHtml(q)}</div><div class="chat ai"><b>HIMA AI — Simulasi jawaban</b><br>Sistem akan mencari dokumen dan basis pengetahuan HIMA IPAI yang relevan, kemudian menyusun penjelasan berdasarkan sumber yang tersedia.<div class="sources">Pada produksi: referensi dokumen · versi · nomor halaman.</div></div><div class="notice">Jawaban ini simulasi, belum terhubung ke layanan AI.</div>`};
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+render();
+</script>
+</body></html>
